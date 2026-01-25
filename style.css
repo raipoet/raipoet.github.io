@@ -1,0 +1,959 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+section {
+  padding: 80px 10%;
+}
+
+h2 {
+  margin-bottom: 30px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 100px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@font-face {
+  font-family: "Filson Pro";
+  src: url("../asset/FilsonPro-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Filson Pro";
+  src: url("../asset/FilsonPro-Light.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Filson Pro";
+  src: url("../asset/FilsonPro-Book.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Filson Pro";
+  src: url("../asset/FilsonPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Filson Pro";
+  src: url("../asset/FilsonPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+#about {
+  scroll-margin-top: 70px;
+}
+
+/* =====================
+   MOBILE ONLY
+   ===================== */
+@media (max-width: 768px) {
+  .hero-extra {
+    display: none;
+  }
+}
+
+/* =====================
+   HEADER / NAVBAR
+===================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 30, 60, 0.95); /* biru tua transparan */
+  z-index: 1002;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.13rem;
+  position: relative;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 500;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  color: #fff;
+}
+
+.hero-extra {
+  display: flex;
+  gap: 31px;
+  margin-top: 4.3px;
+}
+
+.hero-extra a {
+  color: #fff;
+  font-size: 8rem;
+  line-height: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.hero-extra a i {
+  font-size: 8rem;
+}
+
+.hero-extra a:hover {
+  opacity: 0.75;
+  transform: translateY(-3px);
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+.hero {
+  min-height: 100vh;
+  padding: 0;
+  background: linear-gradient(rgba(10, 30, 60, 0.6), rgba(10, 30, 60, 0.6)),
+    url(../asset/skulgasih.jpg);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 388px;
+}
+
+.hero-content {
+  color: #fff;
+  max-width: 700px;
+  margin-left: 130px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  justify-content: left;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.hero-content h1 span {
+  display: block;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-top: 22px;
+  justify-content: left;
+  text-align: left;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 300;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 43px;
+  padding: 6px 14px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 500;
+  border-radius: 33px;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #ffffff;
+  color: #0a1e3c;
+}
+
+/* =====================
+   SIDEBAR (MOBILE)
+===================== */
+.sidebar {
+  position: fixed;
+  top: 70px;
+  right: -260%;
+  width: 260px;
+  height: calc(100vh - 70px);
+
+  background: rgba(7, 21, 43, 0.95);
+  padding: 100px 0 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition: right 0.3s ease;
+  z-index: 1001;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 30px;
+}
+
+.sidebar li {
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 500;
+}
+
+.sidebar.active {
+  right: 0;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-extra {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 10px;
+}
+
+.sidebar-extra a {
+  color: #fff;
+  font-size: 22px;
+  opacity: 0.9;
+}
+
+.sidebar-extra a:hover {
+  opacity: 1;
+}
+
+/* =====================
+   ABOUT / VISI MISI
+===================== */
+.about {
+  background: #fff;
+  color: #333;
+  padding: 65px 0;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.about h2 {
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 700;
+}
+
+.about h2:first-child {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.about h2:last-child {
+  font-size: 1.1rem;
+  font-weight: 300;
+  opacity: 0.8;
+  margin-bottom: 60px;
+}
+
+.about-container .period {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.about-box {
+  background: #f7f9fc;
+  padding: 32px;
+  border-radius: 16px;
+}
+
+.about-box h3 {
+  font-family: "Filson Pro", sans-serif;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.about p,
+.about li {
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.about ul {
+  padding-left: 20px;
+}
+
+/* VISI */
+.visi-box {
+  width: 100%;
+  padding: 17px 30px;
+  border-radius: 20px;
+  background-color: #f7f9fc;
+}
+
+.visi-box h3 {
+  margin-bottom: 4px;
+  text-align: center;
+  color: #0a1e3c;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 600;
+}
+
+.visi-box p {
+  line-height: 1.7;
+  opacity: 0.9;
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 400;
+}
+
+/* MISI */
+.misi-wrapper {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding: 0 21px;
+}
+
+.misi-title {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.misi-wrapper h3 {
+  display: inline-block; /* penting biar border ngikut teks */
+  padding: 4px 15px;
+  border: 2px solid #0a1e3c;
+  border-radius: 999px; /* pill-style, halus */
+  color: #0a1e3c;
+  font-weight: 600;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+}
+
+.misi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.misi-card {
+  position: relative;
+  padding: 30px 24px;
+  background-color: #f7f9fc;
+  border-radius: 18px;
+}
+
+.misi-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 400;
+}
+
+/* Nomor */
+.misi-number {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0a1e3c;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: "Filson Pro", sans-serif;
+}
+
+.visi-box p,
+.misi-card p {
+  line-height: 1.6;
+}
+
+/* MOTO */
+.moto-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.moto-box {
+  display: inline-block;
+  padding: 35px 24px 15px;
+  border-radius: 20px;
+  border: 2px solid #0a1e3c;
+  margin: 48px auto;
+  text-align: center;
+  position: relative;
+  max-width: 900px;
+}
+
+.moto-label {
+  position: absolute;
+  top: -16px; /* bikin “motong” box */
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: inline-block;
+  padding: 6px 18px;
+  background-color: #0a1e3c;
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  font-family: "Filson Pro", sans-serif;
+}
+
+.moto-box p {
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+  font-weight: 700;
+  color: #0a1e3c;
+}
+
+/* =====================
+   STRUKTUR ORGANISASI
+===================== */
+
+.structure {
+  background: #f7f9fc;
+  text-align: center;
+  font-family: "Filson Pro", sans-serif;
+}
+
+.structure h2 {
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* Center last two cards (Sekbid 9 & 10) */
+.team-grid > .team-card:nth-last-child(2) {
+  grid-column: 2;
+}
+
+.team-grid > .team-card:last-child {
+  grid-column: 3;
+}
+
+/* =====================
+   CARD
+===================== */
+
+.team-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  height: auto;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-card img {
+  width: 100%;
+  display: block;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+}
+
+/* =====================
+   CARD INFO
+===================== */
+
+.card-info {
+  padding: 16px 16px 14px;
+  text-align: center;
+}
+
+/* judul */
+.position-title {
+  margin-bottom: 2px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0a1e3c;
+}
+
+/* subjudul */
+.position-subtitle {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2e2e2e;
+}
+
+/* =====================
+   MEMBERS (HOVER)
+===================== */
+
+.members {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.35s ease;
+}
+
+.members p {
+  font-size: 0.95rem;
+  color: #2e2e2e;
+  margin: 3px 0;
+  line-height: 1.4;
+}
+
+/* =====================
+   PROGRAM KERJA
+===================== */
+.program {
+  background: #fff;
+  text-align: center;
+}
+
+.program h2 {
+  margin-bottom: 50px;
+}
+
+section.program .program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.program-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 320px;
+}
+
+.program-image {
+  width: 100%;
+  height: 100%;
+}
+
+.program-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.program-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 30, 60, 0.85);
+  color: #fff;
+  padding: 4px 20px 28px; /* ⬅️ padding bawah ditambah */
+  transform: translateY(55%);
+  transition: 0.3s ease;
+}
+
+.program-info {
+  pointer-events: none;
+}
+
+.program-info h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.program-info p {
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+
+.program-card:hover .program-info {
+  transform: translateY(0);
+}
+
+.program-card:hover p {
+  opacity: 1;
+}
+
+.program {
+  margin-bottom: 80px;
+}
+
+/* footer */
+
+.footer {
+  background-color: #0f2a44;
+  color: #ffffff;
+  margin-top: 80px;
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 48px 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  text-align: center;
+}
+
+.footer h3,
+.footer h4 {
+  margin-bottom: 8px;
+}
+
+.footer h4 {
+  text-align: center;
+}
+
+.footer-credit {
+  color: #cfd8e3;
+  opacity: 0.4;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+.footer p,
+.footer a {
+  font-size: 14px;
+  color: #cfd8e3;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 16px;
+  background-color: #0b2136;
+  font-size: 13px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 1px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #cfd8e3;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+
+/* =====================
+   DESKTOP ONLY
+===================== */
+@media (min-width: 769px) {
+  .sidebar-extra {
+    display: none;
+  }
+}
+
+/* =====================
+   DESKTOP HOVER ONLY
+===================== */
+@media (hover: hover) {
+  .team-card:hover .members {
+    max-height: 200px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================
+   TABLET
+===================== */
+@media (max-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.team-grid > .team-card:nth-last-child(2) {
+  grid-column: 2;
+}
+
+.team-grid > .team-card:last-child {
+  grid-column: 3;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 768px) {
+  /* NAVBAR */
+  .nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .logo img {
+    height: 40px;
+  }
+
+  /* HERO */
+  .hero {
+    align-items: flex-start;
+    padding-top: 120px;
+  }
+
+  .hero-content {
+    margin-left: 0;
+    padding: 0 24px;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  /* 🔥 INI KUNCI MASALAH ICON */
+  .header .hero-extra {
+    display: none !important;
+  }
+
+  /* ABOUT */
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr; /* 1 card per baris */
+    gap: 20px;
+  }
+
+  /* reset aturan center card desktop */
+  .team-grid > .team-card:nth-last-child(2),
+  .team-grid > .team-card:last-child {
+    grid-column: auto;
+  }
+
+  .team-card {
+    max-width: 420px;
+    margin: 0 auto;
+    cursor: pointer;
+  }
+
+  .card-info {
+    padding: 18px 16px;
+  }
+
+  .position-title {
+    font-size: 1.1rem;
+  }
+
+  .position-subtitle {
+    font-size: 0.95rem;
+  }
+
+  /* MEMBERS default hidden (mobile tap mode) */
+  .members {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(6px);
+    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* saat card aktif */
+  .team-card.active .members {
+    max-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* PROGRAM */
+  .program-grid {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .program-card {
+    aspect-ratio: auto;
+    overflow: hidden;
+  }
+
+  .program-image {
+    height: 220px;
+  }
+
+  .program-info {
+    position: static;
+    transform: none;
+    background: #0a1e3c;
+    padding: 16px;
+    pointer-events: auto;
+  }
+
+  .program-info p {
+    opacity: 1;
+  }
+
+  /* FOOTER */
+  .footer-container {
+    text-align: center;
+    gap: 24px;
+  }
+
+  .footer-extra {
+    justify-content: center;
+  }
+}
